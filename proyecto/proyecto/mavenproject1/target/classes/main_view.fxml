@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.controlacceso.ui.MainController">
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="SISTEMA DE CONTROL DE ACCESO FACIAL CON IA"
+                   style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+            <!-- === CRUD PERSONAS === -->
+            <TitledPane text="Personas autorizadas (CRUD)" expanded="true">
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5">
+                            <Label text="Nombre:"/>
+                            <TextField fx:id="txtNombre"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Rol demográfico:"/>
+                            <ComboBox fx:id="cbRol" prefWidth="180"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Edad mínima:"/>
+                            <TextField fx:id="txtEdadMin" prefWidth="80"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Edad máxima:"/>
+                            <TextField fx:id="txtEdadMax" prefWidth="80"/>
+                        </VBox>
+
+                        <VBox spacing="5" alignment="CENTER_LEFT">
+                            <Label text="Acceso permitido:"/>
+                            <CheckBox fx:id="chkAccesoPermitido"/>
+                        </VBox>
+
+                        <Button text="Agregar" onAction="#onAgregarPersona"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaPersonas" prefHeight="200">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="140"/>
+                            <TableColumn fx:id="colRol" text="Rol" prefWidth="140"/>
+                            <TableColumn fx:id="colRangoEdad" text="Rango Edad" prefWidth="120"/>
+                            <TableColumn fx:id="colAcceso" text="Acceso" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                    <Button text="Eliminar seleccionado" onAction="#onEliminarPersona"/>
+                </VBox>
+            </TitledPane>
+
+            <!-- === RECONOCIMIENTO FACIAL (SIMULACIÓN + IA REAL) === -->
+            <TitledPane text="Reconocimiento facial (IA)" expanded="true">
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <!-- Controles de reconocimiento -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Rostro de prueba:"/>
+                        <ComboBox fx:id="cbRostroPrueba" prefWidth="150"/>
+                        <Button text="Reconocimiento simulado" onAction="#onProbarReconocimiento"/>
+
+                        <Button text="Encender cámara" onAction="#onEncenderCamara"/>
+                        <Button text="Apagar cámara" onAction="#onApagarCamara"/>
+                        <Button text="Capturar + IA real" onAction="#onCapturarYReconocer"/>
+                    </HBox>
+
+                    <!-- Vista de cámara -->
+                    <BorderPane prefHeight="250">
+                        <center>
+                            <ImageView fx:id="imgCamara"
+                                       fitWidth="480" fitHeight="240"
+                                       preserveRatio="true"/>
+                        </center>
+                    </BorderPane>
+
+                    <!-- Resultados -->
+                    <GridPane hgap="10" vgap="5">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="75"/>
+                        </columnConstraints>
+
+                        <Label text="Nombre detectado:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReconNombre" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Rol detectado:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReconRol" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Edad estimada:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReconEdad" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Emoción:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReconEmocion" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Acceso:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReconAcceso" text="-" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                               style="-fx-font-weight: bold;"/>
+                    </GridPane>
+
+                </VBox>
+            </TitledPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>
